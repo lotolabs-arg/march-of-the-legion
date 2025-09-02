@@ -4,6 +4,8 @@ public class ParameterProcessor {
     private final String[] args;
     private final Units units;
     private final Size size;
+    private final Algorithm algorithm;
+    private final Orientation orientation;
 
     public ParameterProcessor(String[] args) {
         this.args = args;
@@ -11,6 +13,8 @@ public class ParameterProcessor {
 
         this.units = new Units(args);
         this.size = new Size(args);
+        this.algorithm = new Algorithm(args);
+        this.orientation = new Orientation(args);
     }
 
     public void throwInvalidParametersLength() {
@@ -26,5 +30,13 @@ public class ParameterProcessor {
 
     public int getSize() {
         return size.getSize();
+    }
+
+    public Algorithm getAlgorithm() {
+        return algorithm;
+    }
+
+    public Orientations getOrientation() {
+        return orientation.getOrientation();
     }
 }
