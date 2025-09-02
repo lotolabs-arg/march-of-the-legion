@@ -19,8 +19,8 @@ public enum ParametersRereference {
     SIZE("size",
             new ArrayList<>(List.of("f"))),
 
-    SLEEPER_TIME("sleepTime",
-            new ArrayList<>(List.of("s"))),
+//    SLEEPER_TIME("sleepTime",
+//            new ArrayList<>(List.of("s"))),
 
     SPLITTER("splitter",
             new ArrayList<>(List.of("="))),
