@@ -1,11 +1,14 @@
 package university.jala.programming2.capstone.algorithms;
 
+import university.jala.programming2.capstone.parameters.ListTypes;
 import university.jala.programming2.capstone.soldiers.Soldiers;
+import university.jala.programming2.capstone.utils.ArrayTools;
 
 public abstract class SortingAlgorithm implements Sorter {
+    private int STEP = 0;
 
     @Override
-    public Soldiers[] flattenBoard(Soldiers[][] board) {
+    public Soldiers[] flattenBoard(Soldiers[][] board, int size, ListTypes type, long milliseconds) throws InterruptedException {
         int soldiers = 0;
         for (Soldiers[] row : board) {
             for (Soldiers s : row) {
@@ -25,11 +28,13 @@ public abstract class SortingAlgorithm implements Sorter {
             }
         }
 
+        printStep(flat_board, size, type, milliseconds);
+
         return flat_board;
     }
 
     @Override
-    public Soldiers[][] desFlattenBoard(Soldiers[] flat_board, int size) {
+    public Soldiers[][] desFlattenBoard(Soldiers[] flat_board, int size, ListTypes type, long milliseconds) throws InterruptedException {
         Soldiers[][] board = new Soldiers[size][size];
 
         Integer prev_points = null;
@@ -58,9 +63,29 @@ public abstract class SortingAlgorithm implements Sorter {
             prev_points = current_points;
         }
 
+        printStep(board, type, milliseconds);
+
         return board;
     }
 
     @Override
-    public abstract Soldiers[][] sort(Soldiers[][] board);
+    public abstract Soldiers[][] sort(Soldiers[][] board, int size, ListTypes type, long millisecond) throws InterruptedException;
+
+    public void printStep(Soldiers[][] board, ListTypes type, long millisecond) throws InterruptedException {
+        System.out.println("Step: " + this.STEP);
+        ArrayTools.arrayPrint(board, type, "");
+        waitConsole(millisecond);
+        this.STEP++;
+    }
+
+    public void printStep(Soldiers[] board, int size, ListTypes type, long millisecond) throws InterruptedException {
+        System.out.println("Step: " + this.STEP);
+        ArrayTools.arrayPrint(board, type, "Flatten: ");
+        waitConsole(millisecond);
+        this.STEP++;
+    }
+
+    private void waitConsole(long millisecond) throws InterruptedException {
+        Thread.sleep(millisecond);
+    }
 }

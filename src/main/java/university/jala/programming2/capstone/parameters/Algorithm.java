@@ -1,12 +1,18 @@
 package university.jala.programming2.capstone.parameters;
 
-import university.jala.programming2.capstone.algorithms.*;
+import university.jala.programming2.capstone.algorithmsV2.*;
 
 public class Algorithm extends Parameter {
     private SortingAlgorithm algorithm;
+    private int size;
+    private ListTypes type;
+    private long milliseconds;
 
-    public Algorithm(String[] args) {
+    public Algorithm(String[] args, int size, ListTypes type, long milliseconds) {
         super(ParametersRereference.ALGORITHM, args);
+        this.size = size;
+        this.type = type;
+        this.milliseconds = milliseconds;
         processValue();
     }
 
@@ -15,10 +21,10 @@ public class Algorithm extends Parameter {
         String algorithm_value = super.getValue();
 
         switch (algorithm_value.toLowerCase()) {
-            case "s" -> this.algorithm = new SelectionSortAlgorithm();
-            case "b" -> this.algorithm = new BubbleSortAlgorithm();
-            case "i" -> this.algorithm = new InsertionSortAlgorithm();
-            case "c" -> this.algorithm = new CountingSortAlgorithm();
+            case "s" -> this.algorithm = new SelectionSortAlgorithm(this.size, this.type, this.milliseconds);
+            case "b" -> this.algorithm = new BubbleSortAlgorithm(this.size, this.type, this.milliseconds);
+            case "i" -> this.algorithm = new InsertionSortAlgorithm(this.size, this.type, this.milliseconds);
+            case "c" -> this.algorithm = new CountingSortAlgorithm(this.size, this.type, this.milliseconds);
             default -> {
                 throw new IllegalArgumentException("\"" + algorithm_value + "\" has not been implemented yet or the value is invalid.");
             }

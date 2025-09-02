@@ -3,7 +3,7 @@ package university.jala.programming2.capstone.utils;
 import university.jala.programming2.capstone.parameters.ListTypes;
 import university.jala.programming2.capstone.soldiers.Soldiers;
 
-public class ArrayPrinter {
+public class ArrayTools {
     // Método auxiliar para no duplicar lógica
     private static String formatSoldier(Soldiers soldier, ListTypes type) {
         if (soldier == null) {
@@ -34,19 +34,20 @@ public class ArrayPrinter {
     }
 
     // Imprime una fila con delay (soldado por soldado)
-    public static void arrayPrint(Soldiers[] row, ListTypes type, long milliseconds) throws InterruptedException {
+    public static void arrayPrint(Soldiers[] row, ListTypes type, String prev) {
+        System.out.print(prev);
+
         for (Soldiers soldier : row) {
             String printable = " " + String.format("%2s", formatSoldier(soldier, type));
             System.out.print(printable);
-            Thread.sleep(milliseconds);
         }
         System.out.println();
     }
 
     // Imprime todo el tablero con delay (fila por fila)
-    public static void arrayPrint(Soldiers[][] board, ListTypes type, long milliseconds) throws InterruptedException {
+    public static void arrayPrint(Soldiers[][] board, ListTypes type, String prev) {
         for (Soldiers[] row : board) {
-            arrayPrint(row, type, milliseconds);
+            arrayPrint(row, type, prev);
         }
     }
 }

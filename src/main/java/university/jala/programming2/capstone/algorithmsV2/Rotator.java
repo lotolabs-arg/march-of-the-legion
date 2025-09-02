@@ -1,10 +1,16 @@
-package university.jala.programming2.capstone.algorithms;
+package university.jala.programming2.capstone.algorithmsV2;
 
 import university.jala.programming2.capstone.parameters.Orientations;
 import university.jala.programming2.capstone.soldiers.Soldiers;
 
 public class Rotator {
-    public static Soldiers[][] rotateTo(Orientations orientation, Soldiers[][] board) {
+    private final SortingAlgorithm algorithm;
+
+    public Rotator(SortingAlgorithm algorithm) {
+        this.algorithm = algorithm;
+    }
+
+    public Soldiers[][] rotateTo(Orientations orientation, Soldiers[][] board) throws InterruptedException {
         int times = getRotationCount(orientation);
         board = rotate(board, times);
         board = collapseBoard(board, orientation);
@@ -20,9 +26,11 @@ public class Rotator {
         };
     }
 
-    private static Soldiers[][] rotate(Soldiers[][] board, int times) {
+    private Soldiers[][] rotate(Soldiers[][] board, int times) throws InterruptedException {
         for (int time = 0; time < times; time++) {
             board = rotateToRight(board);
+            System.out.println("Rotating array...");
+            this.algorithm.printStep(board);
         }
         return board;
     }
@@ -40,7 +48,7 @@ public class Rotator {
         return rotated;
     }
 
-    private static Soldiers[][] collapseLeft(Soldiers[][] board) {
+    private Soldiers[][] collapseLeft(Soldiers[][] board) throws InterruptedException {
         int size = board.length;
         Soldiers[][] result = new Soldiers[size][size];
 
@@ -51,11 +59,13 @@ public class Rotator {
                     result[row][cop++] = board[row][col];
                 }
             }
+            System.out.println("Collapsing array...");
+            this.algorithm.printStep(result);
         }
         return result;
     }
 
-    private static Soldiers[][] collapseDown(Soldiers[][] board) {
+    private Soldiers[][] collapseDown(Soldiers[][] board) throws InterruptedException {
         int size = board.length;
         Soldiers[][] result = new Soldiers[size][size];
 
@@ -66,11 +76,13 @@ public class Rotator {
                     result[copy--][col] = board[row][col];
                 }
             }
+            System.out.println("Collapsing array...");
+            this.algorithm.printStep(result);
         }
         return result;
     }
 
-    private static Soldiers[][] collapseBoard(Soldiers[][] board, Orientations orientation) {
+    private Soldiers[][] collapseBoard(Soldiers[][] board, Orientations orientation) throws InterruptedException {
         return switch (orientation) {
             case TO_NORTH -> collapseLeft(board);
             case TO_WEST -> collapseDown(board);

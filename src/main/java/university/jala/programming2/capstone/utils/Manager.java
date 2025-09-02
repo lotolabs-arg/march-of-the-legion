@@ -1,7 +1,7 @@
 package university.jala.programming2.capstone.utils;
 
 
-import university.jala.programming2.capstone.algorithms.Rotator;
+import university.jala.programming2.capstone.algorithmsV2.Rotator;
 import university.jala.programming2.capstone.parameters.ParameterProcessor;
 import university.jala.programming2.capstone.soldiers.Soldiers;
 import university.jala.programming2.capstone.troop.Troop;
@@ -9,9 +9,11 @@ import university.jala.programming2.capstone.troop.Troop;
 public class Manager {
     private final ParameterProcessor parameters;
     private final Soldiers[][] unsorted_troop;
+    private final Rotator rotator;
 
     private Manager(String[] args) {
         this.parameters = new ParameterProcessor(args);
+        this.rotator = new Rotator(parameters.getAlgorithm());
 
         System.out.println("\n" + parameters);
 
@@ -20,13 +22,13 @@ public class Manager {
 
     private void sort() throws InterruptedException {
         System.out.println("\n -Original:");
-        ArrayPrinter.arrayPrint(this.unsorted_troop, parameters.getListType(), 0);
+        ArrayTools.arrayPrint(this.unsorted_troop, parameters.getListType(), "");
 
         Soldiers[][] sorted = parameters.getAlgorithm().sort(this.unsorted_troop);
-        sorted = Rotator.rotateTo(parameters.getOrientation(), sorted);
+        sorted = rotator.rotateTo(parameters.getOrientation(), sorted);
 
         System.out.println("\n -Sorted:");
-        ArrayPrinter.arrayPrint(sorted, parameters.getListType(), 0);
+        ArrayTools.arrayPrint(sorted, parameters.getListType(), "");
     }
 
     public static void run(String[] args) throws InterruptedException {

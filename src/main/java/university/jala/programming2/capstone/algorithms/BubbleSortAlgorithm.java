@@ -1,11 +1,12 @@
 package university.jala.programming2.capstone.algorithms;
 
+import university.jala.programming2.capstone.parameters.ListTypes;
 import university.jala.programming2.capstone.soldiers.Soldiers;
 
 public class BubbleSortAlgorithm extends SortingAlgorithm {
     @Override
-    public Soldiers[][] sort(Soldiers[][] board) {
-        Soldiers[] flat_board = flattenBoard(board);
+    public Soldiers[][] sort(Soldiers[][] board, int size, ListTypes type, long milliseconds) throws InterruptedException {
+        Soldiers[] flat_board = flattenBoard(board, size, type, milliseconds);
 
         int length = flat_board.length;
         for (int i = 0; i < length - 1; i++) {
@@ -16,11 +17,13 @@ public class BubbleSortAlgorithm extends SortingAlgorithm {
                     flat_board[j] = flat_board[j + 1];
                     flat_board[j + 1] = temp;
                     swapped = true;
+
+                    super.printStep(flat_board, size, type, milliseconds);
                 }
             }
             if (!swapped) break;
         }
-        return desFlattenBoard(flat_board, board.length);
+        return desFlattenBoard(flat_board, board.length, type, milliseconds);
     }
 
     @Override
