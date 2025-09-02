@@ -1,6 +1,6 @@
 package university.jala.programming2.capstone.parameters;
 
-import university.jala.programming2.capstone.algorithmsV2.SortingAlgorithm;
+import university.jala.programming2.capstone.algorithms.SortingAlgorithm;
 
 public class ParameterProcessor {
     private final String[] args;

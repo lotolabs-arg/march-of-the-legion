@@ -1,4 +1,4 @@
-package university.jala.programming2.capstone.algorithmsV2;
+package university.jala.programming2.capstone.algorithms;
 
 import university.jala.programming2.capstone.parameters.Orientations;
 import university.jala.programming2.capstone.soldiers.Soldiers;
