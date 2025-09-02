@@ -1,6 +1,6 @@
 package university.jala.programming2.capstone.parameters;
 
-import university.jala.programming2.capstone.algorithmsV2.*;
+import university.jala.programming2.capstone.algorithms.*;
 
 public class Algorithm extends Parameter {
     private SortingAlgorithm algorithm;

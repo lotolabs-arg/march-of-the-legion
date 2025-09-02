@@ -1,7 +1,7 @@
 package university.jala.programming2.capstone.utils;
 
 
-import university.jala.programming2.capstone.algorithmsV2.Rotator;
+import university.jala.programming2.capstone.algorithms.Rotator;
 import university.jala.programming2.capstone.parameters.ParameterProcessor;
 import university.jala.programming2.capstone.soldiers.Soldiers;
 import university.jala.programming2.capstone.troop.Troop;
