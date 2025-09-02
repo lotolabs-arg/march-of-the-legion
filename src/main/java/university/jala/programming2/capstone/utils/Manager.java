@@ -24,6 +24,8 @@ public class Manager {
         System.out.println("\n -Original:");
         ArrayTools.arrayPrint(this.unsorted_troop, parameters.getListType(), "");
 
+        System.out.println("\n -Sorting...");
+        Thread.sleep(parameters.getMilliseconds());
         Soldiers[][] sorted = parameters.getAlgorithm().sort(this.unsorted_troop);
         sorted = rotator.rotateTo(parameters.getOrientation(), sorted);
 
