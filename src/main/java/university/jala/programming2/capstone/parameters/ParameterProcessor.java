@@ -3,21 +3,28 @@ package university.jala.programming2.capstone.parameters;
 public class ParameterProcessor {
     private final String[] args;
     private final Units units;
+    private final Size size;
 
     public ParameterProcessor(String[] args) {
         this.args = args;
         throwInvalidParametersLength();
 
         this.units = new Units(args);
+        this.size = new Size(args);
     }
 
     public void throwInvalidParametersLength() {
-        if (args.length != 4 && args.length != 5) {
-            throw new IllegalArgumentException("To run the program, 4 parameters are required, or 5 if size is specified. Please check the number of parameters entered.");
+        int total_parameters_length = ParametersRereference.values().length;
+        if (args.length != (total_parameters_length - 1) && args.length != total_parameters_length) {
+            throw new IllegalArgumentException("To run the program, " + (total_parameters_length - 1) + " parameters are required, or " + (total_parameters_length) + " if size is specified. Please check the number of parameters entered.");
         }
     }
 
     public int[] getUnits() {
         return units.getUnits();
+    }
+
+    public int getSize() {
+        return size.getSize();
     }
 }
