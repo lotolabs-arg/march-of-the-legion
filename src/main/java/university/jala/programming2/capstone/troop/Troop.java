@@ -13,10 +13,8 @@ public class Troop {
     private final ParameterProcessor parameters;
     private final Random random;
 
-    public Troop(String[] args) {
-        this.parameters = new ParameterProcessor(args);
-
-        System.out.println("\n" + parameters + "\n");
+    public Troop(ParameterProcessor parameters) {
+        this.parameters = parameters;
 
         int size = parameters.getSize();
         this.troop = new Soldiers[size][size];
@@ -70,7 +68,7 @@ public class Troop {
         }
     }
 
-    private Soldiers[][] getTroop() {
+    public Soldiers[][] getTroop() {
         return troop;
     }
 }

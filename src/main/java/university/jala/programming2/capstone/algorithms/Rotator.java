@@ -4,14 +4,14 @@ import university.jala.programming2.capstone.parameters.Orientations;
 import university.jala.programming2.capstone.soldiers.Soldiers;
 
 public class Rotator {
-    public Soldiers[][] rotateTo(Orientations orientation, Soldiers[][] board) {
+    public static Soldiers[][] rotateTo(Orientations orientation, Soldiers[][] board) {
         int times = getRotationCount(orientation);
         board = rotate(board, times);
         board = collapseBoard(board, orientation);
         return board;
     }
 
-    private int getRotationCount(Orientations orientation) {
+    private static int getRotationCount(Orientations orientation) {
         return switch (orientation) {
             case TO_WEST -> 1;
             case TO_NORTH -> 2;
@@ -20,14 +20,14 @@ public class Rotator {
         };
     }
 
-    private Soldiers[][] rotate(Soldiers[][] board, int times) {
+    private static Soldiers[][] rotate(Soldiers[][] board, int times) {
         for (int time = 0; time < times; time++) {
             board = rotateToRight(board);
         }
         return board;
     }
 
-    private Soldiers[][] rotateToRight(Soldiers[][] board) {
+    private static Soldiers[][] rotateToRight(Soldiers[][] board) {
         int size = board.length;
         Soldiers[][] rotated = new Soldiers[size][size];
 
@@ -40,7 +40,7 @@ public class Rotator {
         return rotated;
     }
 
-    private Soldiers[][] collapseLeft(Soldiers[][] board) {
+    private static Soldiers[][] collapseLeft(Soldiers[][] board) {
         int size = board.length;
         Soldiers[][] result = new Soldiers[size][size];
 
@@ -55,7 +55,7 @@ public class Rotator {
         return result;
     }
 
-    private Soldiers[][] collapseDown(Soldiers[][] board) {
+    private static Soldiers[][] collapseDown(Soldiers[][] board) {
         int size = board.length;
         Soldiers[][] result = new Soldiers[size][size];
 
@@ -70,7 +70,7 @@ public class Rotator {
         return result;
     }
 
-    private Soldiers[][] collapseBoard(Soldiers[][] board, Orientations orientation) {
+    private static Soldiers[][] collapseBoard(Soldiers[][] board, Orientations orientation) {
         return switch (orientation) {
             case TO_NORTH -> collapseLeft(board);
             case TO_WEST -> collapseDown(board);
