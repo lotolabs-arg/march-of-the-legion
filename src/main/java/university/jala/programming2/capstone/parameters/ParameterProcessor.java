@@ -1,14 +1,15 @@
 package university.jala.programming2.capstone.parameters;
 
-import university.jala.programming2.capstone.algorithms.SortingAlgorithm;
+import university.jala.programming2.capstone.algorithmsV2.SortingAlgorithm;
 
 public class ParameterProcessor {
     private final String[] args;
     private final Units units;
     private final Size size;
-    private final Algorithm algorithm;
     private final Orientation orientation;
     private final ListType list_type;
+    private final SleeperTime sleeper_time;
+    private final Algorithm algorithm;
 
     public ParameterProcessor(String[] args) {
         this.args = args;
@@ -16,9 +17,15 @@ public class ParameterProcessor {
 
         this.units = new Units(args);
         this.size = new Size(args);
-        this.algorithm = new Algorithm(args);
         this.orientation = new Orientation(args);
         this.list_type = new ListType(args);
+        this.sleeper_time = new SleeperTime(args);
+        this.algorithm = new Algorithm(
+                args,
+                this.size.getSize(),
+                this.list_type.getListType(),
+                this.sleeper_time.getMilliseconds()
+        );
     }
 
     public void throwInvalidParametersLength() {
@@ -29,23 +36,27 @@ public class ParameterProcessor {
     }
 
     public int[] getUnits() {
-        return units.getUnits();
+        return this.units.getUnits();
     }
 
     public int getSize() {
-        return size.getSize();
+        return this.size.getSize();
     }
 
     public SortingAlgorithm getAlgorithm() {
-        return algorithm.getAlgorithm();
+        return this.algorithm.getAlgorithm();
     }
 
     public Orientations getOrientation() {
-        return orientation.getOrientation();
+        return this.orientation.getOrientation();
     }
 
     public ListTypes getListType() {
-        return list_type.getListType();
+        return this.list_type.getListType();
+    }
+
+    public long getMilliseconds() {
+        return this.sleeper_time.getMilliseconds();
     }
 
     @Override
@@ -55,7 +66,7 @@ public class ParameterProcessor {
                 "\t" + list_type.toString() + "\n" +
                 "\t" + orientation.toString() + "\n" +
                 "\t" + units.toString() + "\n" +
-//                "\t" + sleeper_time.toString() + "\n" +
+                "\t" + sleeper_time.toString() + "\n" +
                 "\t" + size.toString();
     }
 }

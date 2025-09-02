@@ -1,11 +1,12 @@
 package university.jala.programming2.capstone.algorithms;
 
+import university.jala.programming2.capstone.parameters.ListTypes;
 import university.jala.programming2.capstone.soldiers.Soldiers;
 
 public class CountingSortAlgorithm extends SortingAlgorithm {
     @Override
-    public Soldiers[][] sort(Soldiers[][] board) {
-        Soldiers[] flat_board = flattenBoard(board);
+    public Soldiers[][] sort(Soldiers[][] board, int size, ListTypes type, long milliseconds) throws InterruptedException {
+        Soldiers[] flat_board = flattenBoard(board, size, type, milliseconds);
 
         int min = 0;
         int max = 0;
@@ -34,7 +35,7 @@ public class CountingSortAlgorithm extends SortingAlgorithm {
             count[points - min]--;
         }
 
-        return desFlattenBoard(to_return, board.length);
+        return desFlattenBoard(to_return, board.length, type, milliseconds);
     }
 
     @Override

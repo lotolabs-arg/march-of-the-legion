@@ -1,5 +1,6 @@
 package university.jala.programming2.capstone.algorithms;
 
+import university.jala.programming2.capstone.parameters.ListTypes;
 import university.jala.programming2.capstone.soldiers.Soldiers;
 
 public class SelectionSortAlgorithm extends SortingAlgorithm {
@@ -12,8 +13,8 @@ public class SelectionSortAlgorithm extends SortingAlgorithm {
      * @return the sorted soldier's board
      */
     @Override
-    public Soldiers[][] sort(Soldiers[][] board) {
-        Soldiers[] flat_board = flattenBoard(board);
+    public Soldiers[][] sort(Soldiers[][] board, int size, ListTypes type, long milliseconds) throws InterruptedException {
+        Soldiers[] flat_board = flattenBoard(board, size, type, milliseconds);
 
         int length = flat_board.length;
         for (int i = 0; i < length - 1; i++) {
@@ -32,7 +33,7 @@ public class SelectionSortAlgorithm extends SortingAlgorithm {
             }
         }
 
-        return desFlattenBoard(flat_board, board.length);
+        return desFlattenBoard(flat_board, board.length, type, milliseconds);
     }
 
     @Override
