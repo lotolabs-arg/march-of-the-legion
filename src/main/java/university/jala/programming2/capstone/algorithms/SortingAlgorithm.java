@@ -69,7 +69,7 @@ public abstract class SortingAlgorithm {
             }
 
             prev_points = current_points;
-            System.out.println("Rewriting two-dimensional soldiers array...");
+            System.out.println("Setting the soldiers on the battlefield...");
             printStep(board);
         }
 
