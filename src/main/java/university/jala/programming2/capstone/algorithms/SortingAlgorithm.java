@@ -90,7 +90,7 @@ public abstract class SortingAlgorithm {
 
     public void printStep(Soldiers[] flat_board) throws InterruptedException {
         System.out.println("Step: " + this.step);
-        ArrayTools.arrayPrint(flat_board, type, "Flat:");
+        ArrayTools.arrayPrint(flat_board, type, "Sorting:");
 //        System.out.println("────┐ Two-dimensional:");
 //        ArrayTools.arrayPrint(unFlat(flat_board), type, "    │ ");
         System.out.println();
