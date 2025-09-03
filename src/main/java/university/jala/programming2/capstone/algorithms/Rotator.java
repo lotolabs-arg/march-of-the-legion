@@ -5,9 +5,11 @@ import university.jala.programming2.capstone.soldiers.Soldiers;
 
 public class Rotator {
     private final SortingAlgorithm algorithm;
+    private int COLLAPSE;
 
     public Rotator(SortingAlgorithm algorithm) {
         this.algorithm = algorithm;
+        this.COLLAPSE = 0;
     }
 
     public Soldiers[][] rotateTo(Orientations orientation, Soldiers[][] board) throws InterruptedException {
@@ -59,7 +61,8 @@ public class Rotator {
                     result[row][cop++] = board[row][col];
                 }
             }
-            System.out.println("Collapsing array...");
+            this.COLLAPSE++;
+            System.out.println("Collapsing row: " + COLLAPSE);
             this.algorithm.printStep(result);
         }
         return result;
@@ -76,7 +79,8 @@ public class Rotator {
                     result[copy--][col] = board[row][col];
                 }
             }
-            System.out.println("Collapsing array...");
+            this.COLLAPSE++;
+            System.out.println("Collapsing column: " + COLLAPSE);
             this.algorithm.printStep(result);
         }
         return result;
