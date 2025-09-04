@@ -24,15 +24,16 @@ model troops and uses **sorting algorithms** to organize them on a battlefield.
 
 > ⚠️ To run the running-examples at the end of the documentation, project's folder must be called "legion". And, if the
 > project has not been built, run: <br>
-> **Windows:**
-> ``` bash
->   javac -d .\out\production\legion .\src\main\java\university\jala\programming2\capstone\**\*.java
-> ```
-> 
-> **Linux/Mac:**
-> ``` bash
->   javac -d ./out/production/legion ./src/main/java/university/jala/programming2/capstone/**/*.java
-> ```
+
+
+``` bash
+    javac -d .\out\production\legion (Get-ChildItem -Recurse -Filter *.java -Path .\src\main\java\university\jala\programming2\capstone\ | ForEach-Object {$_.FullName})
+```
+
+ **Linux/Mac:**
+``` bash
+    javac -d ./out/production/legion ./src/main/java/university/jala/programming2/capstone/**/*.java
+```
 
 
 The program is executed from the terminal with parameters in `key=value` format.
