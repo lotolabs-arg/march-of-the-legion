@@ -207,25 +207,25 @@ Instructors:
 
 ## Extra info.
 
-## 📚 Algoritmos de Ordenamiento Implementados
+## 📚 Implemented Sorting Algorithms
 
-El proyecto incluye los siguientes algoritmos de ordenamiento, utilizados para organizar las tropas en el campo de batalla:
+The project includes the following sorting algorithms, used to organize troops on the battlefield:
 
-- **Selection Sort (Selección)**  
-  Ordena comparando elementos y seleccionando el más pequeño (o más grande) en cada iteración.  
-  [Más info](https://www.geeksforgeeks.org/selection-sort/)
+- **Selection Sort**  
+  Sorts by comparing elements and selecting the smallest (or largest) in each iteration.  
+  [More info](https://www.geeksforgeeks.org/selection-sort/)
 
-- **Bubble Sort (Burbuja)**  
-  Ordena intercambiando elementos adyacentes si están en el orden incorrecto.  
-  [Más info](https://www.geeksforgeeks.org/bubble-sort/)
+- **Bubble Sort**  
+  Sorts by swapping adjacent elements if they are in the wrong order.  
+  [More info](https://www.geeksforgeeks.org/bubble-sort/)
 
-- **Insertion Sort (Inserción)**  
-  Ordena construyendo gradualmente una lista ordenada, insertando cada elemento en su posición correcta.  
-  [Más info](https://www.geeksforgeeks.org/insertion-sort/)
+- **Insertion Sort**  
+  Sorts by gradually building a sorted list, inserting each element into its correct position.  
+  [More info](https://www.geeksforgeeks.org/insertion-sort/)
 
-- **Counting Sort (Conteo)**  
-  Ordena contando el número de ocurrencias de cada elemento y posicionándolos directamente.  
-  [Más info](https://www.geeksforgeeks.org/counting-sort/)
+- **Counting Sort**  
+  Sorts by counting the number of occurrences of each element and placing them directly.  
+  [More info](https://www.geeksforgeeks.org/counting-sort/)
 
 ---
 
