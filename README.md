@@ -131,17 +131,15 @@ Value to set in `Thread.sleep(value)`
 ## 📂 Project Structure
 
 ```
-┌───Legion
-│   git.iml
-│   README.md
-│
+Legion
+│   
 ├───.idea
 │       .gitignore
 │       misc.xml
 │       modules.xml
 │       vcs.xml
 │       workspace.xml
-│
+│       
 └───src
     └───main
         └───java
@@ -150,7 +148,7 @@ Value to set in `Thread.sleep(value)`
                     └───programming2
                         └───capstone
                             │   Main.java
-                            │
+                            │   
                             ├───algorithms
                             │       BubbleSortAlgorithm.java
                             │       CountingSortAlgorithm.java
@@ -158,7 +156,7 @@ Value to set in `Thread.sleep(value)`
                             │       Rotator.java
                             │       SelectionSortAlgorithm.java
                             │       SortingAlgorithm.java
-                            │
+                            │       
                             ├───parameters
                             │       Algorithm.java
                             │       ListType.java
@@ -166,26 +164,24 @@ Value to set in `Thread.sleep(value)`
                             │       Orientation.java
                             │       Orientations.java
                             │       Parameter.java
-                            │       ParameterProcessor.java
                             │       ParametersRereference.java
                             │       Size.java
                             │       SleeperTime.java
+                            │       ToolBox.java
                             │       Units.java
-                            │
+                            │       
                             ├───soldiers
                             │   │   Soldier.java
                             │   │   Soldiers.java
-                            │   │
+                            │   │   SoldiersManager.java
+                            │   │   
                             │   └───units
                             │           Commander.java
                             │           Infantry.java
                             │           Medic.java
                             │           Sniper.java
                             │           Tank.java
-                            │
-                            ├───troop
-                            │       Troop.java
-                            │
+                            │           
                             └───utils
                                     ArrayTools.java
                                     Manager.java
@@ -210,6 +206,28 @@ Instructors:
 ---
 
 ## Extra info.
+
+## 📚 Algoritmos de Ordenamiento Implementados
+
+El proyecto incluye los siguientes algoritmos de ordenamiento, utilizados para organizar las tropas en el campo de batalla:
+
+- **Selection Sort (Selección)**  
+  Ordena comparando elementos y seleccionando el más pequeño (o más grande) en cada iteración.  
+  [Más info](https://www.geeksforgeeks.org/selection-sort/)
+
+- **Bubble Sort (Burbuja)**  
+  Ordena intercambiando elementos adyacentes si están en el orden incorrecto.  
+  [Más info](https://www.geeksforgeeks.org/bubble-sort/)
+
+- **Insertion Sort (Inserción)**  
+  Ordena construyendo gradualmente una lista ordenada, insertando cada elemento en su posición correcta.  
+  [Más info](https://www.geeksforgeeks.org/insertion-sort/)
+
+- **Counting Sort (Conteo)**  
+  Ordena contando el número de ocurrencias de cada elemento y posicionándolos directamente.  
+  [Más info](https://www.geeksforgeeks.org/counting-sort/)
+
+---
 
 ### Algorithms (unimplemented)
 

@@ -5,8 +5,15 @@ import university.jala.programming2.capstone.algorithms.SortingAlgorithm;
 import university.jala.programming2.capstone.soldiers.SoldiersManager;
 import university.jala.programming2.capstone.utils.ArrayTools;
 
-import java.util.Arrays;
-
+/**
+ * The {@code ToolBox} class serves as a centralized container for all program
+ * parameters and utilities.
+ * It initializes and validates all parameter classes ({@link Units}, {@link Size},
+ * {@link Orientation}, {@link ListType}, {@link SleeperTime}, {@link Algorithm})
+ * and also constructs associated tools such as {@link ArrayTools}, {@link Rotator},
+ * and {@link SoldiersManager}. This class ensures that all components are
+ * properly instantiated and accessible via getter methods.
+ */
 public class ToolBox {
     private final String[] args;
     private final Units units;
@@ -19,6 +26,12 @@ public class ToolBox {
     private final Rotator rotator;
     private final SoldiersManager soldiers_manager;
 
+    /**
+     * Constructs a {@code ToolBox} and initializes all program parameters and tools.
+     *
+     * @param args the command-line arguments
+     * @throws IllegalArgumentException if the number of parameters is incorrect
+     */
     public ToolBox(String[] args) {
         this.args = args;
         throwInvalidParametersLength();
@@ -47,6 +60,11 @@ public class ToolBox {
                 this.getUnits());
     }
 
+    /**
+     * Checks whether the number of command-line parameters is valid.
+     *
+     * @throws IllegalArgumentException if the number of parameters is incorrect
+     */
     public void throwInvalidParametersLength() {
         int total_parameters_length = ParametersRereference.values().length - 2;
         if (args.length != (total_parameters_length - 1) && args.length != total_parameters_length) {
@@ -54,42 +72,56 @@ public class ToolBox {
         }
     }
 
+    /** @return the array of unit counts */
     public int[] getUnits() {
         return this.units.getUnits();
     }
 
+    /** @return the battlefield size */
     public int getSize() {
         return this.size.getSize();
     }
 
+    /** @return the delay in milliseconds */
     public long getMilliseconds() {
         return this.sleeper_time.getMilliseconds();
     }
 
+    /** @return the sorting algorithm */
     public SortingAlgorithm getAlgorithm() {
         return this.algorithm.getAlgorithm();
     }
 
+    /** @return the selected orientation */
     public Orientations getOrientation() {
         return this.orientation.getOrientation();
     }
 
+    /** @return the selected list type */
     public ListTypes getListType() {
         return this.list_type.getListType();
     }
 
+    /** @return the {@link ArrayTools} instance */
     public ArrayTools getArrayTools() {
         return this.array_tools;
     }
 
+    /** @return the {@link Rotator} instance */
     public Rotator getRotator() {
         return this.rotator;
     }
 
+    /** @return the {@link SoldiersManager} instance */
     public SoldiersManager getSoldiersManager() {
         return this.soldiers_manager;
     }
 
+    /**
+     * Returns a string representation of all initialized parameters.
+     *
+     * @return a formatted string containing all parameter values
+     */
     @Override
     public String toString() {
         return "Parameters: \n" +

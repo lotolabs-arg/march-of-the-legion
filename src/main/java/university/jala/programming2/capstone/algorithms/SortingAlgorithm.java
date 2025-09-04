@@ -1,9 +1,15 @@
 package university.jala.programming2.capstone.algorithms;
 
-import university.jala.programming2.capstone.parameters.ListTypes;
 import university.jala.programming2.capstone.soldiers.Soldiers;
 import university.jala.programming2.capstone.utils.ArrayTools;
 
+/**
+ * Abstract base class for all sorting algorithms used in the program.
+ * This class provides common utilities for handling the battlefield board,
+ * including flattening a 2D {@link Soldiers} array to a 1D array, restoring
+ * it back to 2D, and printing each step of the sorting process using
+ * {@link ArrayTools}.
+ */
 public abstract class SortingAlgorithm {
     private final int size;
     private final ArrayTools array_tools;
@@ -15,6 +21,15 @@ public abstract class SortingAlgorithm {
         this.step = 0;
     }
 
+    /**
+     * Flattens a 2D {@link Soldiers} array (board) into a 1D array,
+     * preserving the order of soldiers and skipping empty cells.
+     * Also prints the step after flattening.
+     *
+     * @param board the 2D array of soldiers
+     * @return a 1D array containing all non-null soldiers
+     * @throws InterruptedException if printing is interrupted
+     */
     public Soldiers[] flattenBoard(Soldiers[][] board) throws InterruptedException {
         int soldiers = 0;
         for (Soldiers[] row : board) {
@@ -40,6 +55,16 @@ public abstract class SortingAlgorithm {
         return flat_board;
     }
 
+    /**
+     * Restores a 1D {@link Soldiers} array back into a 2D board of size
+     * {@code size x size}. It ensures that soldiers are placed sequentially
+     * by points and prints each step.
+     *
+     * @param flat_board the 1D array of soldiers
+     * @return a 2D array representing the battlefield
+     * @throws InterruptedException       if printing is interrupted
+     * @throws IllegalArgumentException   if there are too many soldiers to fit
+     */
     public Soldiers[][] desFlattenBoard(Soldiers[] flat_board) throws InterruptedException {
         Soldiers[][] board = new Soldiers[this.size][this.size];
 
@@ -75,8 +100,23 @@ public abstract class SortingAlgorithm {
         return board;
     }
 
+
+    /**
+     * Abstract method that sorts a 2D {@link Soldiers} board according to
+     * the algorithm's specific logic.
+     *
+     * @param board the battlefield board to sort
+     * @return the sorted board
+     * @throws InterruptedException if printing is interrupted
+     */
     public abstract Soldiers[][] sort(Soldiers[][] board) throws InterruptedException;
 
+    /**
+     * Prints the current step of a 2D soldiers board using {@link ArrayTools}.
+     *
+     * @param board the 2D soldiers board to print
+     * @throws InterruptedException if printing is interrupted
+     */
     public void printStep(Soldiers[][] board) throws InterruptedException {
         System.out.println("Step: " + this.step);
         System.out.println("────┐");
@@ -85,6 +125,12 @@ public abstract class SortingAlgorithm {
         this.step++;
     }
 
+    /**
+     * Prints the current step of a 1D soldiers array using {@link ArrayTools}.
+     *
+     * @param flat_board the 1D array of soldiers to print
+     * @throws InterruptedException if printing is interrupted
+     */
     public void printStep(Soldiers[] flat_board) throws InterruptedException {
         System.out.println("Step: " + this.step);
         this.array_tools.arrayPrint(flat_board, "Sorting:", true);
