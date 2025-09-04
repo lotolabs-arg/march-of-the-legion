@@ -22,7 +22,10 @@ model troops and uses **sorting algorithms** to organize them on a battlefield.
 
 ## 🚀 Execution
 
-> ⚠️ To run the running-examples at the end of the documentation, project's folder must be called "legion".
+> ⚠️ To run the running-examples at the end of the documentation, project's folder must be called "legion". And, if the project has not been built run:
+> ``` bash
+>   javac -d .\out\production\legion .\src\main\java\university\jala\programming2\capstone\**\*.java
+> ```
 
 The program is executed from the terminal with parameters in `key=value` format.
 
