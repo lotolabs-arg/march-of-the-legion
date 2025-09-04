@@ -216,7 +216,334 @@ Instructors:
 
 ### Command CLI:
 
-``` 
-java university.jala.programming2.capstone.Main a=x t=x o=x r=n,n,n,n,n f=n
+#### Reference:
+```
+    java -cp ".\out\production\legion" university.jala.programming2.capstone.Main a=x t=x o=x u=n,n,n,n,n f=n s=n
+```
+##### Run example:
+``` bash
+    java -cp ".\out\production\legion" university.jala.programming2.capstone.Main 
 ```
 
+---
+
+### Execution examples and expected outputs:
+
+#### Example 1:
+``` bash
+    java -cp ".\out\production\legion" university.jala.programming2.capstone.Main a=i t=n o=s r=1,1,4,7,10 f=10 s=500
+```
+
+##### Expected initial output:
+```
+Parameters: 
+        a = Insertion Sort Algorithm
+        t = Numbers list
+        o = To south
+        r = 1, 1, 4, 7, 10
+        s = 500ms
+        f = 10
+
+ -Original:
+ 40 40 20  *  *  *  *  *  *  *
+  *  *  * 20  *  *  *  *  * 40
+  *  *  *  *  *  *  * 40  *  *
+  *  *  *  * 40  * 30  * 40  *
+  *  *  *  *  *  *  *  *  * 30
+  *  *  *  *  *  *  *  *  *  *
+  * 20  *  * 40 30  *  *  * 30
+  *  *  *  *  *  *  *  *  *  *
+  * 20  *  *  *  0  *  * 30  *
+  * 30  * 30 40  *  * 40 40 10
+```
+
+##### Expected final output:
+```
+ -Sorted:
+  0  *  *  *  *  *  *  *  *  *
+ 10  *  *  *  *  *  *  *  *  *
+ 20 20 20 20  *  *  *  *  *  *
+ 30 30 30 30 30 30 30  *  *  *
+ 40 40 40 40 40 40 40 40 40 40
+  *  *  *  *  *  *  *  *  *  *
+  *  *  *  *  *  *  *  *  *  *
+  *  *  *  *  *  *  *  *  *  *
+  *  *  *  *  *  *  *  *  *  *
+  *  *  *  *  *  *  *  *  *  *
+```
+
+#### Example 2:
+``` bash
+    java -cp ".\out\production\legion" university.jala.programming2.capstone.Main a=i t=c o=s u=1,2,5,5,10 f=10 s=500
+```
+##### Expected initial output:
+```
+Parameters: 
+        a = Insertion Sort Algorithm
+        t = Characters list
+        o = To south
+        u = 1, 2, 5, 5, 10
+        s = 500ms
+        f = 10
+
+ -Original:
+  *  *  T  *  S  *  *  C  *  *
+  *  *  *  *  *  *  *  *  S  *
+  *  T  I  *  *  S  T  *  *  I
+  S  *  *  *  *  *  *  I  *  *
+  M  *  I  *  *  *  *  *  *  *
+  M  *  *  *  *  *  *  *  *  *
+  *  *  *  *  I  T  *  *  *  *
+  *  *  *  *  *  *  *  *  *  *
+  T  *  *  I  *  *  S  I  *  I
+  *  *  *  *  I  *  *  I  *  *
+```
+
+##### Expected final output:
+```
+ -Sorted:
+  C  *  *  *  *  *  *  *  *  *
+  M  M  *  *  *  *  *  *  *  *
+  T  T  T  T  T  *  *  *  *  *
+  S  S  S  S  S  *  *  *  *  *
+  I  I  I  I  I  I  I  I  I  I
+  *  *  *  *  *  *  *  *  *  *
+  *  *  *  *  *  *  *  *  *  *
+  *  *  *  *  *  *  *  *  *  *
+  *  *  *  *  *  *  *  *  *  *
+  *  *  *  *  *  *  *  *  *  *
+```
+
+#### Example 3:
+``` bash
+    java -cp ".\out\production\legion" university.jala.programming2.capstone.Main a=s t=c o=n u=1,2,5,5,10 f=10 s=500
+```
+##### Expected initial output:
+```
+Parameters: 
+        a = Selection Sort Algorithm
+        t = Characters list
+        o = To north
+        u = 1, 2, 5, 5, 10
+        s = 500ms
+        f = 10
+
+ -Original:
+  *  *  *  *  *  *  S  *  *  *
+  *  *  S  *  *  T  T  *  *  M
+  *  *  *  T  *  *  *  I  *  *
+  I  *  T  *  *  *  I  I  *  *
+  *  *  *  *  *  *  I  *  *  *
+  S  *  *  *  *  *  *  *  I  *
+  *  *  S  *  *  *  *  I  *  *
+  *  *  *  *  *  T  *  *  *  C
+  *  *  I  *  *  *  *  S  *  *
+  *  I  *  *  *  *  I  *  *  M
+```
+
+##### Expected final output:
+```
+ -Sorted:
+  *  *  *  *  *  *  *  *  *  *
+  *  *  *  *  *  *  *  *  *  *
+  *  *  *  *  *  *  *  *  *  *
+  *  *  *  *  *  *  *  *  *  *
+  *  *  *  *  *  *  *  *  *  *
+  I  I  I  I  I  I  I  I  I  I
+  S  S  S  S  S  *  *  *  *  *
+  T  T  T  T  T  *  *  *  *  *
+  M  M  *  *  *  *  *  *  *  *
+  C  *  *  *  *  *  *  *  *  *
+```
+
+#### Example 4:
+``` bash
+    java -cp ".\out\production\legion" university.jala.programming2.capstone.Main a=B t=c o=e u=1,2,5,5,10 f=6 s=500
+```
+##### Expected initial output:
+```
+Parameters: 
+        a = Bubble Sort Algorithm
+        t = Characters list
+        o = To east
+        u = 1, 2, 5, 5, 10
+        s = 500ms
+        f = 6
+
+ -Original:
+  *  *  *  S  T  T
+  T  *  *  T  S  C
+  I  I  T  *  I  I
+  *  *  M  *  I  *
+  I  S  I  S  I  *
+  *  M  I  I  S  *
+```
+
+##### Expected final output:
+```
+ -Sorted:
+  *  *  *  *  I  *
+  *  *  T  S  I  *
+  *  *  T  S  I  I
+  *  *  T  S  I  I
+  *  M  T  S  I  I
+  C  M  T  S  I  I
+```
+
+#### Example 5: `Size error`
+``` bash
+    java -cp ".\out\production\legion" university.jala.programming2.capstone.Main  a=c t=c o=e u=1,2,5,5,13 f=6 s=500
+```
+##### Expected initial output:
+```
+Parameters: 
+        a = Counting Sort Algorithm
+        t = Characters list
+        o = To east
+        u = 1, 2, 5, 5, 13
+        s = 500ms
+        f = 6
+
+ -Original:
+  I  M  *  *  S  M
+  C  *  S  I  T  I
+  S  I  *  *  *  *
+  I  I  I  S  T  *
+  I  I  I  T  I  I
+  I  T  S  *  T  *
+```
+
+##### Expected final output:
+```
+Setting the soldiers on the battlefield...
+Step: 51
+────┐
+    │   C  *  *  *  *  *
+    │   M  M  *  *  *  *
+    │   T  T  T  T  T  *
+    │   S  S  S  S  S  *
+    │   I  I  I  I  I  I
+    │   I  I  I  I  I  I
+
+Exception in thread "main" java.lang.IllegalArgumentException: Too many soldiers to fit in board of size 6x6
+```
+
+#### Example 6:
+``` bash
+    java -cp ".\out\production\legion" university.jala.programming2.capstone.Main  a=c t=c o=w u=1,1,2,3,5 f=6 s=500
+```
+##### Expected initial output:
+```
+Parameters: 
+        a = Counting Sort Algorithm
+        t = Characters list
+        o = To west
+        u = 1, 1, 2, 3, 5
+        s = 500ms
+        f = 6
+
+ -Original:
+  *  *  *  *  *  *
+  *  *  I  *  C  *
+  *  S  *  *  I  *
+  I  *  *  M  S  T
+  S  *  *  I  T  *
+  *  *  *  *  I  *
+```
+
+##### Expected final output:
+```
+ -Sorted:
+  *  *  *  *  *  *
+  *  I  *  *  *  *
+  *  I  *  *  *  *
+  *  I  S  *  *  *
+  *  I  S  T  *  *
+  *  I  S  T  M  C
+```
+
+#### Example 7: `Arguments error`
+``` bash
+    java -cp ".\out\production\legion" university.jala.programming2.capstone.Main  a=c t=c o=ajs u=1,2,5,5,13 f=6 s=500
+```
+##### Expected output:
+```
+Exception in thread "main" java.lang.IllegalArgumentException: Invalid orientation value: ajs
+```
+
+#### Example 8:
+``` bash
+    java -cp ".\out\production\legion" university.jala.programming2.capstone.Main  a=i o=w t=c u=1,1,2,3,5 f=6 s=500
+```
+##### Expected initial output:
+```
+Parameters: 
+        a = Insertion Sort Algorithm
+        t = Characters list
+        o = To west
+        u = 1, 1, 2, 3, 5
+        s = 500ms
+        f = 6
+
+ -Original:
+  *  *  M  *  *  T
+  *  *  C  *  *  *
+  *  I  I  *  *  *
+  *  *  I  *  I  *
+  S  *  S  S  T  *
+  *  *  *  *  I  *
+```
+
+##### Expected final output:
+```
+ -Sorted:
+  *  *  *  *  *  *
+  *  I  *  *  *  *
+  *  I  *  *  *  *
+  *  I  S  *  *  *
+  *  I  S  T  *  *
+  *  I  S  T  M  C
+```
+
+#### Example 9:
+``` bash
+    java -cp ".\out\production\legion" university.jala.programming2.capstone.Main  a=i o=w t=n r=1,1,2,3,5 f=6 s=500
+```
+##### Expected initial output:
+```
+Parameters: 
+        a = Insertion Sort Algorithm
+        t = Numbers list
+        o = To west
+        r = 1, 1, 2, 3, 5
+        s = 500ms
+        f = 6
+
+ -Original:
+  *  *  *  * 40  *
+  *  0 30 10 20  *
+  *  * 30  *  *  *
+  *  * 40  * 30  *
+ 40  *  *  * 40  *
+  *  *  *  * 40 20
+```
+
+##### Expected final output:
+```
+ -Sorted:
+  *  *  *  *  *  *
+  * 40  *  *  *  *
+  * 40  *  *  *  *
+  * 40 30  *  *  *
+  * 40 30 20  *  *
+  * 40 30 20 10  0
+```
+
+#### Example 10: `Not arguments error`
+``` bash
+    java -cp ".\out\production\legion" university.jala.programming2.capstone.Main
+```
+##### Expected output:
+```
+Exception in thread "main" java.lang.IllegalArgumentException: To run the program, 5 parameters are required, or 6 if size is specified. Please check the number of parameters entered.
+```
