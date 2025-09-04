@@ -2,7 +2,7 @@ package university.jala.programming2.capstone.parameters;
 
 public abstract class Parameter {
     private ParametersRereference parameter;
-    private String target, splitter, value;
+    private final String target, splitter, value;
 
     public Parameter(ParametersRereference parameter, String[] args) {
         for (String arg : args) {

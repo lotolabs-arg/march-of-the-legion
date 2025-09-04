@@ -6,14 +6,12 @@ import university.jala.programming2.capstone.utils.ArrayTools;
 
 public abstract class SortingAlgorithm {
     private final int size;
-    private final ListTypes type;
-    private final long milliseconds;
+    private final ArrayTools array_tools;
     private int step;
 
-    public SortingAlgorithm(int size, ListTypes type, long milliseconds) {
+    public SortingAlgorithm(int size, ArrayTools array_tools) {
         this.size = size;
-        this.type = type;
-        this.milliseconds = milliseconds;
+        this.array_tools = array_tools;
         this.step = 0;
     }
 
@@ -82,41 +80,15 @@ public abstract class SortingAlgorithm {
     public void printStep(Soldiers[][] board) throws InterruptedException {
         System.out.println("Step: " + this.step);
         System.out.println("────┐");
-        ArrayTools.arrayPrint(board, type, "    │ ");
+        this.array_tools.arrayPrint(board, "    │ ", true);
         System.out.println();
-        waitConsole();
         this.step++;
     }
 
     public void printStep(Soldiers[] flat_board) throws InterruptedException {
         System.out.println("Step: " + this.step);
-        ArrayTools.arrayPrint(flat_board, type, "Sorting:");
-//        System.out.println("────┐ Two-dimensional:");
-//        ArrayTools.arrayPrint(unFlat(flat_board), type, "    │ ");
+        this.array_tools.arrayPrint(flat_board, "Sorting:", true);
         System.out.println();
-        waitConsole();
         this.step++;
-    }
-
-    private Soldiers[][] unFlat(Soldiers[] unflatten) {
-        Soldiers[][] board = new Soldiers[this.size][this.size];
-
-        int soldier = 0;
-        for (int i = 0; i < this.size; i++) {
-            for (int j = 0; j < this.size; j++) {
-                if (soldier < unflatten.length) {
-                    board[i][j] = unflatten[soldier];
-                    soldier++;
-                } else {
-                    board[i][j] = null;
-                }
-            }
-        }
-
-        return board;
-    }
-
-    private void waitConsole() throws InterruptedException {
-        Thread.sleep(this.milliseconds);
     }
 }

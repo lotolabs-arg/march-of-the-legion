@@ -2,35 +2,40 @@ package university.jala.programming2.capstone.utils;
 
 
 import university.jala.programming2.capstone.algorithms.Rotator;
-import university.jala.programming2.capstone.parameters.ParameterProcessor;
+import university.jala.programming2.capstone.parameters.ToolBox;
 import university.jala.programming2.capstone.soldiers.Soldiers;
-import university.jala.programming2.capstone.troop.Troop;
 
 public class Manager {
-    private final ParameterProcessor parameters;
-    private final Soldiers[][] unsorted_troop;
+    private final ToolBox parameters;
+    private final ArrayTools array_tools;
     private final Rotator rotator;
+    private final Soldiers[][] unsorted_troop;
 
     private Manager(String[] args) {
-        this.parameters = new ParameterProcessor(args);
-        this.rotator = new Rotator(parameters.getAlgorithm());
+        this.parameters = new ToolBox(args);
+        this.array_tools = this.parameters.getArrayTools();
+        this.rotator = this.parameters.getRotator();
+        this.unsorted_troop = this.parameters.getSoldiersManager().getTroop();
 
         System.out.println("\n" + parameters);
+    }
 
-        this.unsorted_troop = new Troop(parameters).getTroop();
+    private Soldiers[][] sortTroop() throws InterruptedException {
+        Soldiers[][] sorted = parameters.getAlgorithm().sort(this.unsorted_troop);
+        return rotator.rotateTo(parameters.getOrientation(), sorted);
     }
 
     private void sort() throws InterruptedException {
         System.out.println("\n -Original:");
-        ArrayTools.arrayPrint(this.unsorted_troop, parameters.getListType(), "");
+        this.array_tools.arrayPrint(this.unsorted_troop, "", false);
 
         System.out.println("\n -Sorting...");
         Thread.sleep(parameters.getMilliseconds());
-        Soldiers[][] sorted = parameters.getAlgorithm().sort(this.unsorted_troop);
-        sorted = rotator.rotateTo(parameters.getOrientation(), sorted);
+
+        Soldiers[][] sorted = sortTroop();
 
         System.out.println("\n -Sorted:");
-        ArrayTools.arrayPrint(sorted, parameters.getListType(), "");
+        this.array_tools.arrayPrint(sorted, "", false);
     }
 
     public static void run(String[] args) throws InterruptedException {
