@@ -2,10 +2,11 @@ package university.jala.programming2.capstone.algorithms;
 
 import university.jala.programming2.capstone.parameters.ListTypes;
 import university.jala.programming2.capstone.soldiers.Soldiers;
+import university.jala.programming2.capstone.utils.ArrayTools;
 
 public class BubbleSortAlgorithm extends SortingAlgorithm {
-    public BubbleSortAlgorithm(int size, ListTypes type, long milliseconds) {
-        super(size, type, milliseconds);
+    public BubbleSortAlgorithm(int size, ArrayTools array_tools) {
+        super(size, array_tools);
     }
 
     @Override

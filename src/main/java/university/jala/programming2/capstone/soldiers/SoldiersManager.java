@@ -1,26 +1,25 @@
-package university.jala.programming2.capstone.troop;
+package university.jala.programming2.capstone.soldiers;
 
-import university.jala.programming2.capstone.parameters.ParameterProcessor;
-import university.jala.programming2.capstone.soldiers.Soldiers;
+import university.jala.programming2.capstone.parameters.ToolBox;
 
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.PriorityQueue;
 import java.util.Random;
 
-public class Troop {
+public class SoldiersManager {
     private final Soldiers[][] troop;
-    private final ParameterProcessor parameters;
+    private final int size;
+    private final int[] units;
     private final Random random;
 
-    public Troop(ParameterProcessor parameters) {
-        this.parameters = parameters;
-
-        int size = parameters.getSize();
+    public SoldiersManager(int battlefield_size, int[] units) {
+        this.size = battlefield_size;
+        this.units = units;
         this.troop = new Soldiers[size][size];
         this.random = new Random();
 
-        int total = Arrays.stream(parameters.getUnits()).sum();
+        int total = Arrays.stream(units).sum();
 
         if (total > size * size) throw new  IllegalArgumentException("Too many soldiers (" + total + ") for battlefield size " + size * size);
 
@@ -59,7 +58,7 @@ public class Troop {
 
         units.addAll(Arrays.asList(Soldiers.values()));
 
-        for (int quantity : parameters.getUnits()) {
+        for (int quantity : this.units) {
             Soldiers unit = units.poll();
 
             for (int u = 0; u < quantity; u++) {

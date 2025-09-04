@@ -4,50 +4,45 @@ import university.jala.programming2.capstone.parameters.ListTypes;
 import university.jala.programming2.capstone.soldiers.Soldiers;
 
 public class ArrayTools {
-    // Método auxiliar para no duplicar lógica
-    private static String formatSoldier(Soldiers soldier, ListTypes type) {
+    private final ListTypes list_type;
+    private final long milliseconds;
+
+    public ArrayTools(ListTypes list_type, long milliseconds) {
+        this.list_type = list_type;
+        this.milliseconds = milliseconds;
+    }
+
+    private String formatSoldier(Soldiers soldier) {
         if (soldier == null) {
             return "*";
         }
-        return switch (type) {
+        return switch (this.list_type) {
             case NUMBER_LIST -> String.valueOf(soldier.getPoints());
             case CHARACTER_LIST -> String.valueOf(soldier.getPrintableCharacter());
         };
     }
 
-    // Convierte una fila (1D) en String
-    public static String arrayToString(Soldiers[] row, ListTypes type) {
-        StringBuilder output = new StringBuilder();
-        for (Soldiers soldier : row) {
-            output.append(" ").append(String.format("%2s", formatSoldier(soldier, type)));
-        }
-        return output.toString();
-    }
-
-    // Convierte el tablero (2D) en String
-    public static String arrayToString(Soldiers[][] board, ListTypes type) {
-        StringBuilder output = new StringBuilder();
-        for (Soldiers[] row : board) {
-            output.append(arrayToString(row, type)).append(System.lineSeparator());
-        }
-        return output.toString();
-    }
-
-    // Imprime una fila con delay (soldado por soldado)
-    public static void arrayPrint(Soldiers[] row, ListTypes type, String prev) {
+    public void arrayPrint(Soldiers[] row, String prev, boolean wait) throws InterruptedException {
         System.out.print(prev);
 
         for (Soldiers soldier : row) {
-            String printable = " " + String.format("%2s", formatSoldier(soldier, type));
+            String printable = " " + String.format("%2s", formatSoldier(soldier));
             System.out.print(printable);
         }
         System.out.println();
+
+        waitConsole(wait);
     }
 
-    // Imprime todo el tablero con delay (fila por fila)
-    public static void arrayPrint(Soldiers[][] board, ListTypes type, String prev) {
+    public void arrayPrint(Soldiers[][] board, String prev, boolean wait) throws InterruptedException {
         for (Soldiers[] row : board) {
-            arrayPrint(row, type, prev);
+            arrayPrint(row, prev, false);
         }
+
+        waitConsole(wait);
+    }
+
+    private void waitConsole(boolean wait) throws InterruptedException {
+        if (wait) Thread.sleep(this.milliseconds);
     }
 }
