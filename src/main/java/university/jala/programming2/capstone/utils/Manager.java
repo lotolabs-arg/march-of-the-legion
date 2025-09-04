@@ -6,23 +6,23 @@ import university.jala.programming2.capstone.parameters.ToolBox;
 import university.jala.programming2.capstone.soldiers.Soldiers;
 
 public class Manager {
-    private final ToolBox parameters;
+    private final ToolBox tools;
     private final ArrayTools array_tools;
     private final Rotator rotator;
     private final Soldiers[][] unsorted_troop;
 
     private Manager(String[] args) {
-        this.parameters = new ToolBox(args);
-        this.array_tools = this.parameters.getArrayTools();
-        this.rotator = this.parameters.getRotator();
-        this.unsorted_troop = this.parameters.getSoldiersManager().getTroop();
+        this.tools = new ToolBox(args);
+        this.array_tools = this.tools.getArrayTools();
+        this.rotator = this.tools.getRotator();
+        this.unsorted_troop = this.tools.getSoldiersManager().getTroop();
 
-        System.out.println("\n" + parameters);
+        System.out.println("\n" + tools);
     }
 
     private Soldiers[][] sortTroop() throws InterruptedException {
-        Soldiers[][] sorted = parameters.getAlgorithm().sort(this.unsorted_troop);
-        return rotator.rotateTo(parameters.getOrientation(), sorted);
+        Soldiers[][] sorted = tools.getAlgorithm().sort(this.unsorted_troop);
+        return rotator.rotateTo(tools.getOrientation(), sorted);
     }
 
     private void sort() throws InterruptedException {
@@ -30,7 +30,7 @@ public class Manager {
         this.array_tools.arrayPrint(this.unsorted_troop, "", false);
 
         System.out.println("\n -Sorting...");
-        Thread.sleep(parameters.getMilliseconds());
+        Thread.sleep(tools.getMilliseconds());
 
         Soldiers[][] sorted = sortTroop();
 
