@@ -22,6 +22,8 @@ model troops and uses **sorting algorithms** to organize them on a battlefield.
 
 ## 🚀 Execution
 
+> ⚠️ To run the running-examples at the end of the documentation, project's folder must be called "legion".
+
 The program is executed from the terminal with parameters in `key=value` format.
 
 Example:
@@ -217,10 +219,13 @@ Instructors:
 ### Command CLI:
 
 #### Reference:
+
 ```
     java -cp ".\out\production\legion" university.jala.programming2.capstone.Main a=x t=x o=x u=n,n,n,n,n f=n s=n
 ```
+
 ##### Run example:
+
 ``` bash
     java -cp ".\out\production\legion" university.jala.programming2.capstone.Main 
 ```
@@ -230,11 +235,13 @@ Instructors:
 ### Execution examples and expected outputs:
 
 #### Example 1:
+
 ``` bash
     java -cp ".\out\production\legion" university.jala.programming2.capstone.Main a=i t=n o=s r=1,1,4,7,10 f=10 s=500
 ```
 
 ##### Expected initial output:
+
 ```
 Parameters: 
         a = Insertion Sort Algorithm
@@ -258,6 +265,7 @@ Parameters:
 ```
 
 ##### Expected final output:
+
 ```
  -Sorted:
   0  *  *  *  *  *  *  *  *  *
@@ -273,10 +281,13 @@ Parameters:
 ```
 
 #### Example 2:
+
 ``` bash
     java -cp ".\out\production\legion" university.jala.programming2.capstone.Main a=i t=c o=s u=1,2,5,5,10 f=10 s=500
 ```
+
 ##### Expected initial output:
+
 ```
 Parameters: 
         a = Insertion Sort Algorithm
@@ -300,6 +311,7 @@ Parameters:
 ```
 
 ##### Expected final output:
+
 ```
  -Sorted:
   C  *  *  *  *  *  *  *  *  *
@@ -315,10 +327,13 @@ Parameters:
 ```
 
 #### Example 3:
+
 ``` bash
     java -cp ".\out\production\legion" university.jala.programming2.capstone.Main a=s t=c o=n u=1,2,5,5,10 f=10 s=500
 ```
+
 ##### Expected initial output:
+
 ```
 Parameters: 
         a = Selection Sort Algorithm
@@ -342,6 +357,7 @@ Parameters:
 ```
 
 ##### Expected final output:
+
 ```
  -Sorted:
   *  *  *  *  *  *  *  *  *  *
@@ -357,10 +373,13 @@ Parameters:
 ```
 
 #### Example 4:
+
 ``` bash
     java -cp ".\out\production\legion" university.jala.programming2.capstone.Main a=B t=c o=e u=1,2,5,5,10 f=6 s=500
 ```
+
 ##### Expected initial output:
+
 ```
 Parameters: 
         a = Bubble Sort Algorithm
@@ -380,6 +399,7 @@ Parameters:
 ```
 
 ##### Expected final output:
+
 ```
  -Sorted:
   *  *  *  *  I  *
@@ -391,10 +411,13 @@ Parameters:
 ```
 
 #### Example 5: `Size error`
+
 ``` bash
     java -cp ".\out\production\legion" university.jala.programming2.capstone.Main  a=c t=c o=e u=1,2,5,5,13 f=6 s=500
 ```
+
 ##### Expected initial output:
+
 ```
 Parameters: 
         a = Counting Sort Algorithm
@@ -414,6 +437,7 @@ Parameters:
 ```
 
 ##### Expected final output:
+
 ```
 Setting the soldiers on the battlefield...
 Step: 51
@@ -429,10 +453,13 @@ Exception in thread "main" java.lang.IllegalArgumentException: Too many soldiers
 ```
 
 #### Example 6:
+
 ``` bash
     java -cp ".\out\production\legion" university.jala.programming2.capstone.Main  a=c t=c o=w u=1,1,2,3,5 f=6 s=500
 ```
+
 ##### Expected initial output:
+
 ```
 Parameters: 
         a = Counting Sort Algorithm
@@ -452,6 +479,7 @@ Parameters:
 ```
 
 ##### Expected final output:
+
 ```
  -Sorted:
   *  *  *  *  *  *
@@ -463,19 +491,25 @@ Parameters:
 ```
 
 #### Example 7: `Arguments error`
+
 ``` bash
     java -cp ".\out\production\legion" university.jala.programming2.capstone.Main  a=c t=c o=ajs u=1,2,5,5,13 f=6 s=500
 ```
+
 ##### Expected output:
+
 ```
 Exception in thread "main" java.lang.IllegalArgumentException: Invalid orientation value: ajs
 ```
 
 #### Example 8:
+
 ``` bash
     java -cp ".\out\production\legion" university.jala.programming2.capstone.Main  a=i o=w t=c u=1,1,2,3,5 f=6 s=500
 ```
+
 ##### Expected initial output:
+
 ```
 Parameters: 
         a = Insertion Sort Algorithm
@@ -495,6 +529,7 @@ Parameters:
 ```
 
 ##### Expected final output:
+
 ```
  -Sorted:
   *  *  *  *  *  *
@@ -506,10 +541,13 @@ Parameters:
 ```
 
 #### Example 9:
+
 ``` bash
     java -cp ".\out\production\legion" university.jala.programming2.capstone.Main  a=i o=w t=n r=1,1,2,3,5 f=6 s=500
 ```
+
 ##### Expected initial output:
+
 ```
 Parameters: 
         a = Insertion Sort Algorithm
@@ -529,6 +567,7 @@ Parameters:
 ```
 
 ##### Expected final output:
+
 ```
  -Sorted:
   *  *  *  *  *  *
@@ -540,10 +579,13 @@ Parameters:
 ```
 
 #### Example 10: `Not arguments error`
+
 ``` bash
     java -cp ".\out\production\legion" university.jala.programming2.capstone.Main
 ```
+
 ##### Expected output:
+
 ```
 Exception in thread "main" java.lang.IllegalArgumentException: To run the program, 5 parameters are required, or 6 if size is specified. Please check the number of parameters entered.
 ```
