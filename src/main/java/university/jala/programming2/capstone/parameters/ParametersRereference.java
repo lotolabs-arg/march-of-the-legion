@@ -3,6 +3,15 @@ package university.jala.programming2.capstone.parameters;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Enum representing all configurable input parameters for the program.
+ * Each parameter can have multiple associated targets. Any parameter
+ * defined in this enum must be provided in the initialization command-line
+ * arguments; otherwise, the program will throw an exception indicating that
+ * a required parameter is missing. This design allows efficient management and
+ * easy extension of parameters, as well as the definition of multiple targets
+ * per parameter.
+ */
 public enum ParametersRereference {
     ALGORITHM("algorithm",
             new ArrayList<>(List.of("a"))),
